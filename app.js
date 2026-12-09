@@ -1,89 +1,112 @@
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let lang = 'ru';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover)').matches;
+  let lang = 'ru', typedOnce = false;
 
-  /** Picks the initial language: ?lang= → saved → browser. */
+  /** Initial language: ?lang= → saved → browser. */
   function initialLang() {
     const q = new URLSearchParams(location.search).get('lang');
-    const saved = localStorage.getItem('lang');
-    const pick = q || saved || (navigator.language || 'ru').slice(0, 2);
+    const pick = q || localStorage.getItem('lang') || (navigator.language || 'ru').slice(0, 2);
     return pick === 'en' ? 'en' : 'ru';
-  }
-
-  function render() {
-    const d = CV[lang];
-    document.documentElement.lang = lang;
-    document.title = `${d.name} — ${d.role}`;
-    $('#name').textContent = d.name;
-    $('#brand').textContent = d.name;
-    $('#role').textContent = d.role;
-    $('#tagline').textContent = d.tagline;
-    $('#about-line').textContent = d.about;
-    $('#meta').textContent = d.meta;
-    $('#hint').textContent = d.ui.hint;
-    $('#year').textContent = new Date().getFullYear();
-    $('#cta-tg').href = CV.links.telegram;
-    $('#cta-li').href = CV.links.linkedin;
-    $('#cmdk-input').placeholder = d.ui.cmdPlaceholder;
-    document.querySelectorAll('[data-i]').forEach(n => { n.textContent = d.ui[n.dataset.i]; });
-    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-
-    const impact = $('#impact-list'); impact.replaceChildren();
-    d.impact.forEach(([big, text, src]) => impact.append(el('div', 'stat', `<div class="big">${esc(big)}</div><p>${esc(text)}</p><div class="src">${esc(src)}</div>`)));
-
-    const exp = $('#exp-list'); exp.replaceChildren();
-    d.experience.forEach((e, i) => {
-      const bullets = list => `<ul>${list.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join('')}</ul>`;
-      const body = e.projects ? e.projects.map(p => `<div class="proj"><b>${esc(p.name)}</b> <span>— ${esc(p.desc)}</span></div>${bullets(p.bullets)}`).join('') : bullets(e.bullets);
-      const node = el('div', 'xcard' + (i === 0 ? ' open' : ''),
-        `<button class="xhead" aria-expanded="${i === 0}"><span class="co">${esc(e.company)} <span style="color:var(--dim);font-weight:500">· ${esc(e.place)}</span></span><span class="pd">${esc(e.period)}</span><span class="rl">${esc(e.role)} · ${esc(e.domain)}</span><span class="chev" aria-hidden="true">▾</span></button>
-         <div class="xbody"><div><div class="xin"><div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>${body}</div></div></div>`);
-      node.querySelector('button').addEventListener('click', ev => { const o = node.classList.toggle('open'); ev.currentTarget.setAttribute('aria-expanded', o); });
-      exp.append(node);
-    });
-
-    const sk = $('#skills-list'); sk.replaceChildren();
-    d.skills.forEach(([k, v]) => sk.append(el('div', 'skill', `<h3>${esc(k)}</h3><div class="pills">${splitTop(v).map(x => `<span>${esc(x)}</span>`).join('')}</div>`)));
-
-    const edu = $('#edu-list'); edu.replaceChildren();
-    d.education.forEach(([k, v]) => edu.append(el('div', 'skill', `<h3>${esc(k)}</h3><p class="txt">${esc(v)}</p>`)));
-    edu.append(el('div', 'skill', `<h3>${lang === 'ru' ? 'Языки' : 'Languages'}</h3><div class="pills">${d.languages.map(([k, v]) => `<span>${esc(k)} · ${esc(v)}</span>`).join('')}</div>`));
-    edu.append(el('div', 'skill wide', `<h3>${lang === 'ru' ? 'Сертификаты' : 'Certificates'}</h3><div class="pills">${d.certs.split(' · ').map(x => `<span>${esc(x)}</span>`).join('')}</div>`));
-
-    const links = $('#links-list'); links.replaceChildren();
-    [['Telegram', '@begzhan_maxamatxanov', CV.links.telegram], ['LinkedIn', 'in/begzhan-maxamatxanov', CV.links.linkedin], ['GitHub', 'BegzhanMaxamatxanov', CV.links.github]]
-      .forEach(([k, t, u]) => {
-        const a = el('a', 'link', `<span><b>${k}</b><small>${t}</small></span><span class="ar">↗</span>`);
-        a.href = u; a.target = '_blank'; a.rel = 'noopener';
-        links.append(a);
-      });
-    observeReveal();
-    bindSpotlight();
   }
 
   /** Splits "a, b (c, d), e" on top-level commas only. */
   function splitTop(s) {
     const out = []; let depth = 0, cur = '';
     for (const ch of s) {
-      if (ch === '(') depth++; if (ch === ')') depth--;
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
       if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
     }
     if (cur.trim()) out.push(cur.trim());
     return out;
   }
 
-  let io;
-  function observeReveal() {
-    io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
-    document.querySelectorAll('.reveal:not(.in)').forEach(n => io.observe(n));
+  function typeText(node, text) {
+    node.classList.remove('done');
+    if (reduced || typedOnce) { node.textContent = text; node.classList.add('done'); return; }
+    typedOnce = true; node.textContent = '';
+    let i = 0;
+    const t = setInterval(() => { node.textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(t); setTimeout(() => node.classList.add('done'), 1400); } }, 38);
   }
 
-  /** Cursor-follow highlight on cards (sets --mx/--my). */
+  function render() {
+    const d = CV[lang];
+    document.documentElement.lang = lang;
+    document.title = `${d.name} — ${d.role}`;
+    $('#name').innerHTML = d.name.split(' ').map((w, i) => `<span class="w"><span class="wi" style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+    $('#brand').textContent = d.name;
+    typeText($('#role'), d.role);
+    $('#tagline').textContent = d.tagline;
+    $('#about-line').innerHTML = d.about.split(' ').map(w => `<span class="wd">${esc(w)}</span>`).join(' ');
+    $('#meta').textContent = d.meta;
+    $('#hint').textContent = d.ui.hint;
+    $('#year').textContent = new Date().getFullYear();
+    $('#cta-tg').href = CV.links.telegram; $('#cta-li').href = CV.links.linkedin; $('#cta-gh').href = CV.links.github;
+    $('#cmdk-input').placeholder = d.ui.cmdPlaceholder;
+    $$('[data-i]').forEach(n => { n.textContent = d.ui[n.dataset.i]; });
+    $$('.lang button[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+
+    const impact = $('#impact-list'); impact.replaceChildren(); impact.className = 'group';
+    d.impact.forEach(([big, text, src]) => impact.append(el('div', 'c stat reveal', `<span class="n">${esc(big).replace(/\d+/g, m => `<span class="num" data-v="${m}">${m}</span>`)}</span><p>${esc(text)}</p><span class="src">${esc(src)}</span>`)));
+
+    const exp = $('#exp-list'); exp.replaceChildren(); exp.className = 'group';
+    d.experience.forEach((e, i) => {
+      let k = 0;
+      const bullets = list => `<ul>${list.map(([b, t]) => `<li style="--k:${k++}"><b>${esc(b)}</b> ${esc(t)}</li>`).join('')}</ul>`;
+      const body = e.projects ? e.projects.map(p => `<div class="proj"><b>${esc(p.name)}</b> <span>— ${esc(p.desc)}</span></div>${bullets(p.bullets)}`).join('') : bullets(e.bullets);
+      const node = el('div', 'c xcard reveal' + (i === 0 ? ' open' : ''),
+        `<button class="xhead" aria-expanded="${i === 0}"><span class="co">${esc(e.company)} <em>· ${esc(e.place)}</em></span><span class="pd">${esc(e.period)}</span><span class="rl">${esc(e.role)} · ${esc(e.domain)}</span><span class="chev" aria-hidden="true">▾</span></button>
+         <div class="xbody"><div><div class="xin"><div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>${body}</div></div></div>`);
+      node.querySelector('button').addEventListener('click', ev => { const o = node.classList.toggle('open'); ev.currentTarget.setAttribute('aria-expanded', o); });
+      exp.append(node);
+    });
+
+    const sk = $('#skills-list'); sk.replaceChildren(); sk.className = 'group';
+    d.skills.forEach(([k, v]) => sk.append(el('div', 'c skill reveal', `<h3>${esc(k)}</h3><div class="pills">${splitTop(v).map(x => `<span>${esc(x)}</span>`).join('')}</div>`)));
+
+    const edu = $('#edu-list'); edu.replaceChildren(); edu.className = 'group';
+    d.education.forEach(([k, v]) => edu.append(el('div', 'c skill reveal', `<h3>${esc(k)}</h3><p class="txt">${esc(v)}</p>`)));
+    edu.append(el('div', 'c skill reveal', `<h3>${lang === 'ru' ? 'Языки' : 'Languages'}</h3><div class="pills">${d.languages.map(([k, v]) => `<span>${esc(k)} · ${esc(v)}</span>`).join('')}</div>`));
+    edu.append(el('div', 'c skill reveal', `<h3>${lang === 'ru' ? 'Сертификаты' : 'Certificates'}</h3><div class="pills">${d.certs.split(' · ').map(x => `<span>${esc(x)}</span>`).join('')}</div>`));
+
+    const links = $('#links-list'); links.replaceChildren(); links.className = 'links group';
+    [['Telegram', '@begzhan_maxamatxanov', CV.links.telegram], ['LinkedIn', 'in/begzhan-maxamatxanov', CV.links.linkedin], ['GitHub', 'BegzhanMaxamatxanov', CV.links.github]].forEach(([k, t, u]) => {
+      const a = el('a', 'c reveal', `<span><b>${k}</b><small>${t}</small></span><span class="ar">↗</span>`);
+      a.href = u; a.target = '_blank'; a.rel = 'noopener'; links.append(a);
+    });
+    $$('.block').forEach(b => b.classList.add('reveal'));
+    $$('.group').forEach(g => $$('.reveal', g).forEach((n, i) => n.style.setProperty('--d', `${i * 90}ms`)));
+    observeReveal(); bindSpotlight(); if (typeof update === 'function') requestAnimationFrame(update);
+  }
+
+  // ---- reveal + count-up
+  let io;
+  function countUp(card) {
+    $$('.num', card).forEach(n => {
+      const v = +n.dataset.v; if (reduced) return;
+      const t0 = performance.now(), dur = 1300;
+      const step = now => { const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4); n.textContent = Math.round(v * e); if (p < 1) requestAnimationFrame(step); else n.textContent = n.dataset.v; };
+      n.textContent = '0'; requestAnimationFrame(step);
+    });
+  }
+  function observeReveal() {
+    io = io || new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      if (e.target.classList.contains('stat')) countUp(e.target);
+    }), { threshold: .12 });
+    $$('.reveal:not(.in)').forEach(n => io.observe(n));
+  }
+
+  /** Cursor-follow highlight on rows. */
   function bindSpotlight() {
-    document.querySelectorAll('.stat,.skill,.xcard,.link').forEach(c => {
+    $$('.c').forEach(c => {
       if (c.dataset.sp) return; c.dataset.sp = '1';
       c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`); });
     });
@@ -91,47 +114,77 @@
 
   function setLang(l) { lang = l; localStorage.setItem('lang', l); render(); }
 
-  // Clock (Tashkent)
-  function tick() {
-    $('#clock').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+  // ---- clock (Tashkent)
+  const tick = () => { $('#clock').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); };
+
+  // ---- theme
+  const setTheme = t => { document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); };
+  setTheme(localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  const toggleTheme = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  $$('.theme-btn').forEach(b => b.addEventListener('click', toggleTheme));
+  $$('.lang button[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  // ---- scrollspy + progress + tab bar
+  const secs = ['about', 'impact', 'work', 'stack', 'education', 'elsewhere'];
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('.snav a').forEach(a => a.classList.toggle('on', a.dataset.sec === e.target.id)); }), { rootMargin: '-35% 0px -60% 0px' });
+  secs.forEach(id => { const n = document.getElementById(id); if (n) spy.observe(n); });
+  const bar = $('#progress');
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const h = document.documentElement;
+    bar.style.transform = `scaleX(${clamp01(h.scrollTop / Math.max(h.scrollHeight - h.clientHeight, 1))})`;
+    const vh = innerHeight;
+    // words of the "about" paragraph light up as it scrolls through the viewport
+    const ab = $('#about-line'), r = ab.getBoundingClientRect();
+    const p = clamp01((vh * .85 - r.top) / (vh * .5 + r.height * .6));
+    const words = $$('.wd', ab), n = Math.ceil(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('lit', i < n));
+    // experience line fills; dots light up when passed
+    const ex = $('#exp-list'), er = ex.getBoundingClientRect();
+    ex.style.setProperty('--p', clamp01((vh * .6 - er.top) / er.height).toFixed(3));
+    $$('.xcard', ex).forEach(c => c.classList.toggle('passed', c.getBoundingClientRect().top < vh * .6));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); update();
+
+  // ---- cursor aura + magnetic buttons
+  if (canHover && !reduced) {
+    const aura = $('#aura'); let tx = innerWidth / 2, ty = innerHeight / 3, x = tx, y = ty;
+    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
+    (function loop() { x += (tx - x) * .08; y += (ty - y) * .08; aura.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
+    document.addEventListener('pointermove', e => {
+      const b = e.target.closest && e.target.closest('.btn'); if (!b) return;
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--tx', `${(e.clientX - r.left - r.width / 2) * .12}px`); b.style.setProperty('--ty', `${(e.clientY - r.top - r.height / 2) * .2}px`);
+    });
+    document.addEventListener('pointerout', e => { const b = e.target.closest && e.target.closest('.btn'); if (b) { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); } });
   }
 
-  // Theme
-  function setTheme(t) { document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); }
-  const savedTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  setTheme(savedTheme);
-
-  $('#theme-btn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
-
-  // PDF menu
-  // PDF preview modal
+  // ---- PDF preview
   const PDF = l => `pdf/Begzhan_Maxamatxanov_CV_${l.toUpperCase()}.pdf`;
   const pv = $('#pv'), pvFrame = $('#pv-frame');
   function showPdf(l) {
     const url = PDF(l);
-    pvFrame.src = `${url}#view=FitH`;
-    $('#pv-open').href = url; $('#pv-dl').href = url;
-    pv.querySelectorAll('[data-pv]').forEach(b => b.classList.toggle('on', b.dataset.pv === l));
+    pvFrame.src = `${url}#view=FitH`; $('#pv-open').href = url; $('#pv-dl').href = url;
+    $$('[data-pv]', pv).forEach(b => b.classList.toggle('on', b.dataset.pv === l));
   }
   function openPdf(l = lang) { pv.classList.remove('hidden'); showPdf(l); document.body.style.overflow = 'hidden'; $('#pv-close').focus(); }
   function closePdf() { pv.classList.add('hidden'); pvFrame.src = 'about:blank'; document.body.style.overflow = ''; }
   $('#pdf-btn').addEventListener('click', () => openPdf());
   $('#pv-close').addEventListener('click', closePdf);
   pv.addEventListener('click', e => { if (e.target === pv) closePdf(); });
-  pv.querySelectorAll('[data-pv]').forEach(b => b.addEventListener('click', () => showPdf(b.dataset.pv)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pv.classList.contains('hidden')) closePdf(); });
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  $$('[data-pv]', pv).forEach(b => b.addEventListener('click', () => showPdf(b.dataset.pv)));
 
-  // Command palette
+  // ---- command palette
   const cmdk = $('#cmdk'), input = $('#cmdk-input'), listEl = $('#cmdk-list');
   let items = [], sel = 0;
   const commands = () => {
-    const u = CV[lang].ui;
-    const go = id => () => document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-    const open = url => () => window.open(url, '_blank', 'noopener');
+    const u = CV[lang].ui, go = id => () => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), open = url => () => window.open(url, '_blank', 'noopener');
     return [
-      [u.impact, '#', go('impact')], [u.experience, '#', go('work')], [u.skills, '#', go('stack')], [u.education, '#', go('education')],
-      ['Русский', 'lang', () => setLang('ru')], ['English', 'lang', () => setLang('en')], [u.theme, 'theme', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')],
+      [u.about, '#', go('about')], [u.impact, '#', go('impact')], [u.experience, '#', go('work')], [u.skills, '#', go('stack')], [u.education, '#', go('education')],
+      ['Русский', 'lang', () => setLang('ru')], ['English', 'lang', () => setLang('en')], [u.theme, 'theme', toggleTheme],
       ['PDF · RU', '→', () => openPdf('ru')], ['PDF · EN', '→', () => openPdf('en')],
       ['Telegram', '↗', open(CV.links.telegram)], ['LinkedIn', '↗', open(CV.links.linkedin)], ['GitHub', '↗', open(CV.links.github)],
     ];
@@ -149,30 +202,13 @@
   input.addEventListener('input', () => { sel = 0; drawCmd(); });
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdk.classList.contains('hidden') ? openCmd() : closeCmd(); return; }
+    if (e.key === 'Escape') { if (!pv.classList.contains('hidden')) closePdf(); else closeCmd(); return; }
     if (cmdk.classList.contains('hidden')) return;
-    if (e.key === 'Escape') closeCmd();
-    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % items.length; drawCmd(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % items.length; drawCmd(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + items.length) % items.length; drawCmd(); }
     else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
   });
 
-  // Ambient point-cloud background
-  (function bg() {
-    const cv = $('#bg'), ctx = cv.getContext('2d');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let w, h, pts;
-    const init = () => { const r = devicePixelRatio || 1; w = cv.width = innerWidth * r; h = cv.height = innerHeight * r; const n = Math.min(110, Math.floor(innerWidth / 12)); pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .25 * r, vy: (Math.random() - .5) * .25 * r })); };
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h);
-      const light = document.documentElement.dataset.theme === 'light';
-      const rgb = light ? '59,91,219' : '124,156,255', r = devicePixelRatio || 1, max = 130 * r;
-      for (const p of pts) { p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h; ctx.fillStyle = `rgba(${rgb},.5)`; ctx.fillRect(p.x, p.y, 1.6 * r, 1.6 * r); }
-      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, dd = Math.hypot(dx, dy); if (dd < max) { ctx.strokeStyle = `rgba(${rgb},${.14 * (1 - dd / max)})`; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); } }
-      requestAnimationFrame(draw);
-    };
-    addEventListener('resize', init); init(); draw();
-  })();
-
-  lang = initialLang(); render(); tick();
-  if (location.hash === '#pdf') openPdf(); setInterval(tick, 15000);
+  lang = initialLang(); render(); tick(); setInterval(tick, 15000);
+  if (location.hash === '#pdf') openPdf();
 })();

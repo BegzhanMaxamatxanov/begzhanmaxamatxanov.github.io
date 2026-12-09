@@ -8,62 +8,72 @@
   <meta property="og:title" content="Begzhan Maxamatxanov — C#/.NET Developer">
   <meta property="og:description" content="Reliable backends for payments and tax documents. 300+ parks on one platform, mortgage issuance 14–21 days → ~3.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#07080b">
+  <meta name="theme-color" content="#0f1117">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="glow g1 no-print" aria-hidden="true"></div>
-  <div class="glow g2 no-print" aria-hidden="true"></div>
-  <canvas id="bg" class="no-print" aria-hidden="true"></canvas>
+  <div id="aura" class="no-print" aria-hidden="true"></div>
+  <div id="progress" class="no-print" aria-hidden="true"></div>
 
   <header class="topbar no-print">
-    <div class="topbar-in">
-      <a href="#top" class="brand" id="brand"></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#impact" data-i="impact"></a>
-        <a href="#work" data-i="experience"></a>
-        <a href="#stack" data-i="skills"></a>
-        <a href="#elsewhere" data-i="elsewhere"></a>
-      </nav>
-      <div class="tools">
-        <span class="lang" role="group" aria-label="Language"><button data-lang="ru">RU</button><button data-lang="en">EN</button></span>
-        <button id="theme-btn" class="icon-btn" aria-label="Theme">◐</button>
-        <button id="cmdk-btn" class="icon-btn kbd" aria-label="Command palette">⌘K</button>
-      </div>
+    <a href="#top" class="brand" id="brand"></a>
+    <div class="tools">
+      <span class="lang" role="group" aria-label="Language"><button data-lang="ru">RU</button><button data-lang="en">EN</button></span>
+      <button class="icon-btn theme-btn" aria-label="Theme">◐</button>
     </div>
   </header>
 
-  <main class="page">
-    <section id="top" class="hero">
-      <div class="chips-row">
-        <span class="chip"><i class="dot"></i><span id="role"></span></span>
-        <span class="chip mono"><span id="clock">--:--</span> <span data-i="inCity"></span></span>
-      </div>
-      <h1 class="name" id="name"></h1>
-      <p class="tagline" id="tagline"></p>
-      <div class="cta">
-        <a class="btn primary" id="cta-tg" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
-        <a class="btn" id="cta-li" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-        <button id="pdf-btn" class="btn" aria-haspopup="dialog"><span data-i="viewPdf"></span> <span aria-hidden="true">→</span></button>
-      </div>
-      <p class="about" id="about-line"></p>
-      <p class="meta" id="meta"></p>
-    </section>
+  <div class="shell">
+    <aside class="side" id="top">
+      <div class="side-in">
+        <div class="chips-row">
+          <span class="chip"><i class="dot"></i><span id="role" class="typed"></span></span>
+        </div>
+        <h1 class="name" id="name"></h1>
+        <p class="tagline" id="tagline"></p>
 
-    <section class="block reveal" id="impact"><h2 class="h"><span class="num">01</span><span data-i="impact"></span></h2><div class="cards3" id="impact-list"></div></section>
-    <section class="block reveal" id="work"><h2 class="h"><span class="num">02</span><span data-i="experience"></span><small class="hint no-print" data-i="expandHint"></small></h2><div class="timeline" id="exp-list"></div></section>
-    <section class="block reveal" id="stack"><h2 class="h"><span class="num">03</span><span data-i="skills"></span></h2><div class="cards2" id="skills-list"></div></section>
-    <section class="block reveal" id="education"><h2 class="h"><span class="num">04</span><span data-i="education"></span><small class="hint" data-i="languages"></small></h2><div class="cards2" id="edu-list"></div></section>
-    <section class="block reveal" id="elsewhere"><h2 class="h"><span class="num">05</span><span data-i="elsewhere"></span></h2><div class="links" id="links-list"></div></section>
+        <nav class="snav no-print" aria-label="Sections">
+          <a href="#about" data-sec="about"><i></i><span data-i="about"></span></a>
+          <a href="#impact" data-sec="impact"><i></i><span data-i="impact"></span></a>
+          <a href="#work" data-sec="work"><i></i><span data-i="experience"></span></a>
+          <a href="#stack" data-sec="stack"><i></i><span data-i="skills"></span></a>
+          <a href="#education" data-sec="education"><i></i><span data-i="education"></span></a>
+          <a href="#elsewhere" data-sec="elsewhere"><i></i><span data-i="elsewhere"></span></a>
+        </nav>
 
-    <footer class="site-footer no-print"><span id="hint"></span><span>© <span id="year"></span></span></footer>
-  </main>
+        <div class="side-foot">
+          <div class="side-tools no-print">
+            <span class="lang" role="group" aria-label="Language"><button data-lang="ru">RU</button><button data-lang="en">EN</button></span>
+            <button class="icon-btn theme-btn" aria-label="Theme">◐</button>
+            <button id="cmdk-btn" class="icon-btn kbd" aria-label="Command palette">⌘K</button>
+            <span class="chip mono clockchip"><span id="clock">--:--</span> <span data-i="inCity"></span></span>
+          </div>
+          <div class="side-links">
+            <a class="btn" id="cta-tg" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+            <a class="btn" id="cta-li" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="btn" id="cta-gh" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <button id="pdf-btn" class="btn primary wide no-print" aria-haspopup="dialog"><span data-i="viewPdf"></span> <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="block" id="about"><h2 class="h"><span class="num">01</span><span data-i="about"></span></h2><p class="about" id="about-line"></p><p class="meta" id="meta"></p></section>
+      <section class="block" id="impact"><h2 class="h"><span class="num">02</span><span data-i="impact"></span></h2><div class="cards3" id="impact-list"></div></section>
+      <section class="block" id="work"><h2 class="h"><span class="num">03</span><span data-i="experience"></span><small class="hint no-print" data-i="expandHint"></small></h2><div class="timeline" id="exp-list"></div></section>
+      <section class="block" id="stack"><h2 class="h"><span class="num">04</span><span data-i="skills"></span></h2><div class="cards2" id="skills-list"></div></section>
+      <section class="block" id="education"><h2 class="h"><span class="num">05</span><span data-i="education"></span></h2><div class="cards2" id="edu-list"></div></section>
+      <section class="block" id="elsewhere"><h2 class="h"><span class="num">06</span><span data-i="elsewhere"></span></h2><div class="links" id="links-list"></div></section>
+      <footer class="site-footer no-print"><span id="hint"></span><span>© <span id="year"></span></span></footer>
+    </main>
+  </div>
 
   <nav class="tabbar no-print" aria-label="Sections">
     <a href="#top" aria-label="Top">↑</a>
