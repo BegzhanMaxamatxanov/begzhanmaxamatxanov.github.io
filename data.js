@@ -7,41 +7,43 @@ const CV = {
   },
   ru: {
     name: 'Бегжан Махаматханов',
-    role: 'C#/.NET-разработчик (Backend)',
-    tagline: 'Строю надёжный backend для платежей и налоговых документов: защита от дублей, контроль лимитов и доступа. 4+ года в платёжной компании, банке и финансовых системах.',
+    role: 'Senior C#/.NET-разработчик (Backend)',
+    tagline: 'Беру backend для платежей и налоговых документов от идеи до продакшена и отвечаю за результат. Создаю сервисы с нуля, держу платформу на 300+ парков, проектирую так, чтобы деньги и юридические документы не дублировались и не терялись. 4+ года в платёжной компании, банке и финансовых системах.',
     meta: 'Ташкент · переезд: Алматы, Астана, Бишкек · разрешение на работу: Казахстан, Кыргызстан, Россия, Таджикистан, Узбекистан',
     ui: { tImpact: 'итоги', tWork: 'опыт', tStack: 'стек', tContact: 'связь', work: 'опыт', about: 'о себе', stack: 'стек', downloadPdf: 'скачать pdf', impact: 'ключевые результаты', experience: 'опыт работы', skills: 'навыки', education: 'образование', languages: 'языки и сертификаты', elsewhere: 'контакты', inCity: 'в ташкенте', expandHint: 'нажмите на строку, чтобы раскрыть', present: 'настоящее время', cmdPlaceholder: 'Перейти к…', navigate: '↑↓ выбор', select: '↵ открыть', close: 'esc закрыть', theme: 'Сменить тему', copy: 'копировать', hint: 'нажмите ⌘K / Ctrl+K' },
     impact: [
-      ['~3 дня вместо 14–21', 'Выдача ипотеки: решение по заявке за <5 минут, клиентов больше чем на половину. Реализовал решение продакт-оунера: скоринг по заявленному доходу, залог квартиры.', 'АКБ Агробанк'],
-      ['300+ парков', 'Активных парков на одной multi-tenant платформе для таксопарков.', 'MultiDriver'],
-      ['~12% → ~2%', 'Расходы парков на выплаты водителям: 188 парков, ~130 млрд сум выплат и ~5,5 тыс. счетов-фактур в месяц; отправка защищена от дублей.', 'AutoInvoice'],
+      ['14–21 день → ~3', 'Выдача ипотеки в банке: решение по заявке за <5 минут, клиентов больше чем на половину. Реализовал скоринг по заявленному доходу и весь decision pipeline.', 'АКБ Агробанк'],
+      ['~2× меньше запросов к БД', 'Нашёл причину перегрузки базы на платформе с 300+ парков: воркер на каждом цикле опрашивал БД по статусам транзакций. Часть состояния перенёс в кэш: запросов стало вдвое меньше и более.', 'MultiDriver'],
+      ['~12% → ~2%', 'Расходы парков на выплаты водителям. Запустил с нуля направление ЭСФ: 188 парков, ~5,5 тыс. счетов-фактур и ~130 млрд сум выплат в месяц.', 'AutoInvoice'],
     ],
     experience: [
       { company: 'MULTICARD PAYMENT', place: 'Ташкент', role: 'C#/.NET-разработчик', period: 'Окт 2025 — настоящее время', domain: 'платёжные системы, финтех',
         tags: ['C#', '.NET 10', 'ASP.NET Core', 'EF Core', 'MS SQL Server', 'Blazor WASM', 'JWT', 'Serilog', 'FluentValidation', 'Telegram Bot API', 'xUnit', 'Moq', 'Docker', 'GitLab CI'],
         projects: [
-          { name: 'AutoInvoice', desc: 'отправка юридически значимых счетов-фактур (ЭСФ) через Multibank EDI; создал сервис, основной разработчик; в эксплуатации, ~5,5 тыс. ЭСФ в месяц', bullets: [
-            ['Отправка счетов-фактур защищена от дублей,', 'хотя API без idempotency key: concurrency token, heartbeat, уникальные индексы; право водителя на выплату проверяется до отправки'],
-            ['Сбои отправки проверены тестами:', 'неизвестный исход ответа Multibank удерживает счёт от повтора, остановка хоста посреди отправки, отклонённый документ, правки данных во время отправки; ~1560 тестов, GitLab CI'] ] },
-          { name: 'MultiDriver', desc: 'multi-tenant SaaS для таксопарков (отдельная БД на партнёра), 300+ активных парков; платформа создана до меня, сейчас основной разработчик', bullets: [
-            ['Устранил гонку при создании черновиков счетов,', 'из-за которой падал запрос списка (ошибка SQL 8623)'] ] },
-          { name: 'MultiDriver: интеграция с Wildberries', desc: 'реализовал сам', bullets: [
-            ['Блокировки со стороны Wildberries стали реже:', 'общий rate-limit throttle (Retry-After, jitter), TTL-кеш'] ] },
-          { name: 'DriverOnboarding', desc: 'регистрация водителей на платформах Wildberries и Yandex; создал сервис, основной разработчик; в активной разработке, в продакшен пока не запущен; Wildberries и Yandex проверены на тестовых (fake) API', bullets: [
-            ['Отправка в Wildberries защищена от двойной регистрации,', 'хотя у кабинета нет idempotency key: состояние «неизвестный исход» блокирует слепой повтор, один активный воркер (блокировка SQL Server)'],
-            ['Дубли регистраций отклоняет сама база:', 'уникальные индексы на паспорт, телефон, ПИНФЛ и права; проверяются в GitLab CI на реальном SQL Server'],
-            ['Тесты проверяют не только логику:', 'HTTP-тесты настоящего хоста, сборка DI всех хостов, защита каждого маршрута админки, один активный воркер, очередь отправки по паркам; ~3000 тестов'] ] },
+          { name: 'MultiDriver', desc: 'multi-tenant SaaS для таксопарков (отдельная БД на партнёра), 300+ активных парков; основной разработчик', bullets: [
+            ['Построил и запустил в продакшен интеграцию с Wildberries. До этого платформа работала только с Yandex.', 'Второй маркетплейс как канал для парков и водителей: существенно вырос доход компании'],
+            ['Сократил число запросов к базе примерно вдвое и более (≥50%), база перестала быть узким местом.', 'Воркер статусов транзакций на каждом цикле спрашивал у БД, сколько транзакций осталось, на какой они стадии и успешны ли. Часть этого состояния перенёс в кэш, лишние обращения к БД убрал'],
+            ['Остановил блокировки со стороны Wildberries в момент резкого роста числа парков.', 'Общий rate-limit throttle (Retry-After, jitter) и TTL-кеш: из постоянной проблемы блокировки стали редкими, около пары в неделю, и платформа их переживает без последствий'],
+            ['Нашёл и закрыл гонку при создании черновиков счетов в продакшене,', 'из-за которой падал список счетов (SQL 8623)'] ] },
+          { name: 'AutoInvoice', desc: 'отправка юридически значимых счетов-фактур (ЭСФ) через Multibank EDI; создал сервис с нуля, в эксплуатации', bullets: [
+            ['Запустил новое направление: парки и их бухгалтерии раньше этим не занимались.', 'Сегодня 188 парков, ~5,5 тыс. ЭСФ и ~130 млрд сум выплат в месяц; расходы парков на выплаты водителям снизились с ~12% до ~2%'],
+            ['Спроектировал отправку без дублей поверх API без idempotency key:', 'concurrency token, heartbeat, уникальные индексы, проверка права на выплату до отправки. Юридический документ не уходит дважды'],
+            ['Закрыл отказные сценарии тестами (~1560, GitLab CI):', 'неизвестный ответ Multibank, остановка хоста посреди отправки, отклонённый документ, правки данных во время отправки'] ] },
+          { name: 'DriverOnboarding', desc: 'регистрация водителей на Wildberries и Yandex; создал сервис, единственный автор; в активной разработке, в продакшен пока не запущен, проверен на тестовых (fake) API', bullets: [
+            ['Исключил двойную регистрацию водителей в Wildberries,', 'хотя у кабинета нет idempotency key: состояние «неизвестный исход» блокирует слепой повтор, один активный воркер (блокировка SQL Server)'],
+            ['Целостность данных держит сама база,', 'не приложение: уникальные индексы на паспорт, телефон, ПИНФЛ и права; проверка в CI на реальном SQL Server'],
+            ['~3000 тестов на реальном поведении:', 'HTTP-тесты настоящего хоста, защита каждого маршрута админки, очередь отправки по паркам'] ] },
         ] },
       { company: 'АКБ Агробанк', place: 'Ташкент', role: 'C#/.NET-разработчик', period: 'Окт 2024 — Окт 2025', domain: 'банк, ипотечный андеррайтинг',
         tags: ['C#', '.NET Framework', 'Creatio CRM', 'PostgreSQL', 'Redis', 'REST API', 'Scrum'],
         bullets: [
-          ['Автоскоринг по заявленному доходу вместо справок:', 'реализовал решение продакт-оунера: обеспечение — залог самой квартиры; пенсионеры и военные, до 4 заёмщиков'],
-          ['Срок выдачи ипотеки сократился с 14–21 дней до ~3:', 'decision pipeline на .NET и Creatio CRM, решение за <5 минут; документы (дифференцированный график, льготный период, QR-код, подпись) заполняются автоматически по данным ГНК, сотруднику банка остаётся распечатать; запись в АБС'] ] },
+          ['Сократил выдачу ипотеки с 14–21 дней до ~3, решение по заявке за <5 минут.', 'Decision pipeline на .NET и Creatio CRM: документы заполняются автоматически по данным ГНК, сотруднику банка остаётся распечатать; запись в АБС'],
+          ['Открыл ипотеку клиентам без справок о доходе, поток клиентов вырос больше чем на половину.', 'Скоринг по заявленному доходу, залог — сама квартира; пенсионеры и военные, до 4 заёмщиков. Решение продакт-оунера, реализовал я'] ] },
       { company: 'Smart Solutions Personnel', place: 'Алматы', role: 'C#/.NET-разработчик', period: 'Сен 2022 — Сен 2024', domain: 'внутренние финансовые системы',
         tags: ['C#', 'ASP.NET Core MVC', 'MS SQL Server', 'Redis', 'JavaScript', 'xUnit'],
         bullets: [
-          ['Отчётность формируется за 15–20 минут вместо 4–6 часов:', 'переписана SQL-агрегация данных из нескольких источников'],
-          ['Сверка платежей и ввод банковских выписок автоматизированы:', 'reconciliation engine на банковских REST API, ETL-pipeline'] ] },
+          ['Сократил формирование финансовой отчётности с 4–6 часов до 15–20 минут:', 'переписал SQL-агрегацию данных из нескольких источников'],
+          ['Автоматизировал сверку платежей и ввод банковских выписок:', 'reconciliation engine на банковских REST API, ETL-pipeline'] ] },
     ],
     skills: [
       ['Backend', 'C#, .NET (Framework, Core, 7–10), ASP.NET Core, Entity Framework Core, LINQ, async/await, многопоточность'],
@@ -57,40 +59,42 @@ const CV = {
   },
   en: {
     name: 'Begzhan Maxamatxanov',
-    role: 'C#/.NET Developer (Backend)',
-    tagline: 'I build reliable backends for payments and tax documents: protection from duplicates, limit and access control. 4+ years in payments, banking and financial systems.',
+    role: 'Senior C#/.NET Developer (Backend)',
+    tagline: 'I take payment and tax-document backends from idea to production and own the result. I build services from scratch, run a platform of 300+ parks, and design so that money and legal documents are never duplicated or lost. 4+ years in payments, banking and financial systems.',
     meta: 'Tashkent · open to relocation: Almaty, Astana, Bishkek · work permit: Kazakhstan, Kyrgyzstan, Russia, Tajikistan, Uzbekistan',
     ui: { tImpact: 'impact', tWork: 'work', tStack: 'stack', tContact: 'contact', work: 'work', about: 'about', stack: 'stack', downloadPdf: 'download pdf', impact: 'selected impact', experience: 'work', skills: 'stack', education: 'education', languages: 'languages & certs', elsewhere: 'elsewhere', inCity: 'in tashkent', expandHint: 'click a row to expand', present: 'present', cmdPlaceholder: 'Jump to…', navigate: '↑↓ navigate', select: '↵ select', close: 'esc close', theme: 'Toggle theme', copy: 'copy', hint: 'press ⌘K / Ctrl+K' },
     impact: [
-      ['~3 days instead of 14–21', 'Mortgage issuance: decision in <5 minutes, client flow up by more than half. Implemented the product owner’s decision: scoring by declared income, the apartment as collateral.', 'AKB Agrobank'],
-      ['300+ parks', 'Active parks on one multi-tenant platform for taxi parks.', 'MultiDriver'],
-      ['~12% → ~2%', 'Parks’ driver payout costs: 188 parks, ~130 billion UZS of payouts and ~5.5 thousand e-invoices a month; sending is protected from duplicates.', 'AutoInvoice'],
+      ['14–21 days → ~3', 'Mortgage issuance at a bank: decision in <5 minutes, client flow up by more than half. Implemented the income-based scoring and the whole decision pipeline.', 'AKB Agrobank'],
+      ['~2× fewer DB queries', 'Found the cause of database overload on a platform with 300+ parks: a worker polled the DB on every cycle for transaction statuses. Moved part of the state into a cache: half as many queries, or fewer.', 'MultiDriver'],
+      ['~12% → ~2%', 'Parks’ driver payout costs. Launched e-invoicing from scratch: 188 parks, ~5.5 thousand e-invoices and ~130 billion UZS of payouts a month.', 'AutoInvoice'],
     ],
     experience: [
       { company: 'MULTICARD PAYMENT', place: 'Tashkent', role: 'C#/.NET Developer', period: 'Oct 2025 — Present', domain: 'payments, fintech',
         tags: ['C#', '.NET 10', 'ASP.NET Core', 'EF Core', 'MS SQL Server', 'Blazor WASM', 'JWT', 'Serilog', 'FluentValidation', 'Telegram Bot API', 'xUnit', 'Moq', 'Docker', 'GitLab CI'],
         projects: [
-          { name: 'AutoInvoice', desc: 'legally significant e-invoices via Multibank EDI; created the service, primary developer; in production, ~5.5 thousand e-invoices a month', bullets: [
-            ['Invoice sending is protected from duplicates although the API has no idempotency key:', 'concurrency token, heartbeat, unique indexes; payout eligibility checked before sending'],
-            ['Sending failures are covered by tests:', 'unknown Multibank outcome holds the invoice back from a retry, host stop mid-send, rejected document, data edited during a send; ~1,560 tests, GitLab CI'] ] },
-          { name: 'MultiDriver', desc: 'multi-tenant SaaS for taxi parks (database per partner), 300+ active parks; built before I joined, now the primary developer', bullets: [
-            ['Fixed a race when creating draft invoices', 'that crashed the list request (SQL error 8623)'] ] },
-          { name: 'MultiDriver: Wildberries integration', desc: 'implemented by me', bullets: [
-            ['Fewer Wildberries blocks:', 'shared rate-limit throttle (Retry-After, jitter), TTL cache'] ] },
-          { name: 'DriverOnboarding', desc: 'driver registration on Wildberries and Yandex; created the service, primary developer; in active development, not in production; Wildberries and Yandex tested against fake APIs', bullets: [
-            ['Wildberries submission is protected from double registration although the cabinet has no idempotency key:', 'an “unknown outcome” state blocks blind retries; one active worker via a SQL Server application lock'],
-            ['Duplicate registrations are refused by the database itself:', 'unique indexes on passport, phone, PINFL and licence; checked in GitLab CI against a real SQL Server'],
-            ['Tests check more than logic:', 'HTTP tests of the real host, DI validation of every host, a section gate on every admin route, a single active worker, per-park send queue; ~3,000 tests'] ] },
+          { name: 'MultiDriver', desc: 'multi-tenant SaaS for taxi parks (database per partner), 300+ active parks; primary developer', bullets: [
+            ['Built and launched the Wildberries integration in production. Before it, the platform worked only with Yandex.', 'A second marketplace as a channel for parks and drivers: the company’s revenue grew significantly'],
+            ['Cut database queries by about half or more (≥50%); the database stopped being the bottleneck.', 'A transaction-status worker asked the DB on every cycle how many transactions were left, at which stage and whether they succeeded. I moved part of that state into a cache and removed the redundant DB calls'],
+            ['Stopped the Wildberries blocks as the number of parks grew sharply.', 'Shared rate-limit throttle (Retry-After, jitter) and TTL cache: from a constant problem to a rare one, about a couple of bans a week that the platform absorbs without impact'],
+            ['Found and fixed a production race when creating draft invoices', 'that crashed the invoice list (SQL error 8623)'] ] },
+          { name: 'AutoInvoice', desc: 'legally significant e-invoices via Multibank EDI; built the service from scratch, in production', bullets: [
+            ['Launched a new line of work: parks and their accountants had never done this before.', 'Today 188 parks, ~5.5 thousand e-invoices and ~130 billion UZS of payouts a month; parks’ driver payout costs down from ~12% to ~2%'],
+            ['Designed duplicate-free sending on top of an API with no idempotency key:', 'concurrency token, heartbeat, unique indexes, payout eligibility checked before sending. A legal document never goes out twice'],
+            ['Covered the failure paths with tests (~1,560, GitLab CI):', 'unknown Multibank outcome, host stop mid-send, rejected document, data edited during a send'] ] },
+          { name: 'DriverOnboarding', desc: 'driver registration on Wildberries and Yandex; built the service, sole author; in active development, not yet in production, tested against fake APIs', bullets: [
+            ['Eliminated double driver registration on Wildberries', 'although the cabinet has no idempotency key: an “unknown outcome” state blocks blind retries; one active worker via a SQL Server application lock'],
+            ['Data integrity is enforced by the database,', 'not the application: unique indexes on passport, phone, PINFL and licence; checked in CI against a real SQL Server'],
+            ['~3,000 tests on real behaviour:', 'HTTP tests of the real host, a gate on every admin route, per-park send queue'] ] },
         ] },
       { company: 'AKB Agrobank', place: 'Tashkent', role: 'C#/.NET Developer', period: 'Oct 2024 — Oct 2025', domain: 'bank, mortgage underwriting automation',
         tags: ['C#', '.NET Framework', 'Creatio CRM', 'PostgreSQL', 'Redis', 'REST API', 'Scrum'],
         bullets: [
-          ['Automated scoring by declared income instead of income certificates:', 'implemented the product owner’s decision: the apartment itself is the collateral; pensioners and military, up to 4 borrowers'],
-          ['Mortgage issuance time cut from 14–21 days to ~3:', 'decision pipeline on .NET and Creatio CRM, decision in <5 minutes; documents (differential schedule, grace period, QR code, signature) auto-filled from State Tax Committee data, so the bank employee only prints them; posting to the core banking system (ABS)'] ] },
+          ['Cut mortgage issuance from 14–21 days to ~3, decision in <5 minutes.', 'Decision pipeline on .NET and Creatio CRM: documents auto-filled from State Tax Committee data, so the bank employee only prints them; posting to the core banking system (ABS)'],
+          ['Opened mortgages to clients without income certificates; client flow up by more than half.', 'Scoring by declared income, the apartment itself is the collateral; pensioners and military, up to 4 borrowers. The product owner’s decision, implemented by me'] ] },
       { company: 'Smart Solutions Personnel', place: 'Almaty', role: 'C#/.NET Developer', period: 'Sep 2022 — Sep 2024', domain: 'internal financial systems',
         tags: ['C#', 'ASP.NET Core MVC', 'MS SQL Server', 'Redis', 'JavaScript', 'xUnit'],
         bullets: [
-          ['Financial reports from several sources in 15–20 minutes instead of 4–6 hours:', 'rewrote the SQL aggregation'],
+          ['Cut financial reporting from 4–6 hours to 15–20 minutes:', 'rewrote the SQL aggregation of data from several sources'],
           ['Automated payment reconciliation and bank statement entry:', 'reconciliation engine over bank REST APIs, ETL pipeline'] ] },
     ],
     skills: [
