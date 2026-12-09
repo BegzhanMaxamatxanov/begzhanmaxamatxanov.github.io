@@ -10,7 +10,7 @@ const CV = {
     role: 'C#/.NET-разработчик (Backend)',
     tagline: 'Строю надёжный backend для платежей и налоговых документов: защита от дублей, контроль лимитов и доступа. 4+ года в платёжной компании, банке и финансовых системах.',
     meta: 'Ташкент · переезд: Алматы, Астана, Бишкек · разрешение на работу: Казахстан, Кыргызстан, Россия, Таджикистан, Узбекистан',
-    ui: { work: 'опыт', about: 'о себе', stack: 'стек', downloadPdf: 'скачать pdf', impact: 'ключевые результаты', experience: 'опыт работы', skills: 'навыки', education: 'образование', languages: 'языки и сертификаты', elsewhere: 'контакты', inCity: 'в ташкенте', expandHint: 'нажмите на строку, чтобы раскрыть', present: 'настоящее время', cmdPlaceholder: 'Перейти к…', navigate: '↑↓ выбор', select: '↵ открыть', close: 'esc закрыть', theme: 'Сменить тему', copy: 'копировать', hint: 'нажмите ⌘K / Ctrl+K' },
+    ui: { tImpact: 'итоги', tWork: 'опыт', tStack: 'стек', tContact: 'связь', work: 'опыт', about: 'о себе', stack: 'стек', downloadPdf: 'скачать pdf', impact: 'ключевые результаты', experience: 'опыт работы', skills: 'навыки', education: 'образование', languages: 'языки и сертификаты', elsewhere: 'контакты', inCity: 'в ташкенте', expandHint: 'нажмите на строку, чтобы раскрыть', present: 'настоящее время', cmdPlaceholder: 'Перейти к…', navigate: '↑↓ выбор', select: '↵ открыть', close: 'esc закрыть', theme: 'Сменить тему', copy: 'копировать', hint: 'нажмите ⌘K / Ctrl+K' },
     impact: [
       ['~3 дня вместо 14–21', 'Выдача ипотеки: решение по заявке за <5 минут, клиентов больше чем на половину. Реализовал решение продакт-оунера: скоринг по заявленному доходу, залог квартиры.', 'АКБ Агробанк'],
       ['300+ парков', 'Активных парков на одной multi-tenant платформе для таксопарков.', 'MultiDriver'],
@@ -60,7 +60,7 @@ const CV = {
     role: 'C#/.NET Developer (Backend)',
     tagline: 'I build reliable backends for payments and tax documents: protection from duplicates, limit and access control. 4+ years in payments, banking and financial systems.',
     meta: 'Tashkent · open to relocation: Almaty, Astana, Bishkek · work permit: Kazakhstan, Kyrgyzstan, Russia, Tajikistan, Uzbekistan',
-    ui: { work: 'work', about: 'about', stack: 'stack', downloadPdf: 'download pdf', impact: 'selected impact', experience: 'work', skills: 'stack', education: 'education', languages: 'languages & certs', elsewhere: 'elsewhere', inCity: 'in tashkent', expandHint: 'click a row to expand', present: 'present', cmdPlaceholder: 'Jump to…', navigate: '↑↓ navigate', select: '↵ select', close: 'esc close', theme: 'Toggle theme', copy: 'copy', hint: 'press ⌘K / Ctrl+K' },
+    ui: { tImpact: 'impact', tWork: 'work', tStack: 'stack', tContact: 'contact', work: 'work', about: 'about', stack: 'stack', downloadPdf: 'download pdf', impact: 'selected impact', experience: 'work', skills: 'stack', education: 'education', languages: 'languages & certs', elsewhere: 'elsewhere', inCity: 'in tashkent', expandHint: 'click a row to expand', present: 'present', cmdPlaceholder: 'Jump to…', navigate: '↑↓ navigate', select: '↵ select', close: 'esc close', theme: 'Toggle theme', copy: 'copy', hint: 'press ⌘K / Ctrl+K' },
     impact: [
       ['~3 days instead of 14–21', 'Mortgage issuance: decision in <5 minutes, client flow up by more than half. Implemented the product owner’s decision: scoring by declared income, the apartment as collateral.', 'AKB Agrobank'],
       ['300+ parks', 'Active parks on one multi-tenant platform for taxi parks.', 'MultiDriver'],
