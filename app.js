@@ -58,10 +58,11 @@
     const exp = $('#exp-list'); exp.replaceChildren(); exp.className = 'group';
     d.experience.forEach((e, i) => {
       let k = 0;
+      const open0 = i === 0 && !matchMedia('(max-width:980px)').matches;
       const bullets = list => `<ul>${list.map(([b, t]) => `<li style="--k:${k++}"><b>${esc(b)}</b> ${esc(t)}</li>`).join('')}</ul>`;
       const body = e.projects ? e.projects.map(p => `<div class="proj"><b>${esc(p.name)}</b> <span>— ${esc(p.desc)}</span></div>${bullets(p.bullets)}`).join('') : bullets(e.bullets);
-      const node = el('div', 'c xcard reveal' + (i === 0 ? ' open' : ''),
-        `<button class="xhead" aria-expanded="${i === 0}"><span class="co">${esc(e.company)} <em>· ${esc(e.place)}</em></span><span class="pd">${esc(e.period)}</span><span class="rl">${esc(e.role)} · ${esc(e.domain)}</span><span class="chev" aria-hidden="true">▾</span></button>
+      const node = el('div', 'c xcard reveal' + (open0 ? ' open' : ''),
+        `<button class="xhead" aria-expanded="${open0}"><span class="co">${esc(e.company)} <em>· ${esc(e.place)}</em></span><span class="pd">${esc(e.period)}</span><span class="rl">${esc(e.role)} · ${esc(e.domain)}</span><span class="chev" aria-hidden="true">▾</span></button>
          <div class="xbody"><div><div class="xin"><div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>${body}</div></div></div>`);
       node.querySelector('button').addEventListener('click', ev => { const o = node.classList.toggle('open'); ev.currentTarget.setAttribute('aria-expanded', o); });
       exp.append(node);

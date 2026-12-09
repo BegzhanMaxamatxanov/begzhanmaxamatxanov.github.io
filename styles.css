@@ -1,6 +1,6 @@
 /* Sidebar layout, dark with teal accent. Previous design: git tag design-v1-bento */
-:root{--bg:#0f1117;--fg:#e6e8ec;--text:#aab1bd;--mut:#6b7280;--line:rgba(255,255,255,.08);--hover:rgba(255,255,255,.04);--acc:#5eead4;--acc-bg:rgba(94,234,212,.1);--card:#161922;--shadow:0 20px 60px -30px rgba(0,0,0,.8);color-scheme:dark}
-:root[data-theme=light]{--bg:#f7f7f4;--fg:#12141a;--text:#4b5160;--mut:#7a8090;--line:rgba(10,12,20,.1);--hover:rgba(10,12,20,.04);--acc:#0d9488;--acc-bg:rgba(13,148,136,.1);--card:#fff;--shadow:0 20px 50px -30px rgba(20,30,70,.35);color-scheme:light}
+:root{--bg:#0f1117;--fg:#e6e8ec;--text:#aab1bd;--mut:#6b7280;--line:rgba(255,255,255,.08);--hover:rgba(255,255,255,.04);--acc:#5eead4;--acc-bg:rgba(94,234,212,.1);--card:#161922;--shadow:0 20px 60px -30px rgba(0,0,0,.8);--on-acc:#06201a;color-scheme:dark}
+:root[data-theme=light]{--bg:#f7f7f4;--fg:#12141a;--text:#3f4554;--mut:#5f6675;--line:rgba(10,12,20,.11);--hover:rgba(10,12,20,.035);--acc:#0f766e;--acc-bg:rgba(15,118,110,.09);--card:#fff;--shadow:0 20px 50px -30px rgba(20,30,70,.35);--on-acc:#fff;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .side-links{display:flex;gap:18px;flex-wrap:wrap}
 .side-links .btn{padding:0;border:0;font-size:14px;color:var(--mut)}.side-links .btn:hover{color:var(--acc);transform:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14.5px;transition:background .2s,border-color .2s,color .2s,transform .2s;transform:translate(var(--tx,0px),var(--ty,0px))}
-.btn.primary{background:var(--acc);color:#06201a;border-color:var(--acc)}.btn.primary:hover{filter:brightness(1.1)}
+.btn.primary{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}.btn.primary:hover{filter:brightness(1.1)}
 .btn.wide{width:100%}
 .content{padding:76px 0 40px;max-width:700px}
 .block{margin-bottom:84px}
@@ -140,3 +140,31 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .stat .n,.pd,.src,.clockchip{font-variant-numeric:tabular-nums}
 .h,.snav a,.tags span,.pills span{font-weight:500}
 .snav a{letter-spacing:.12em}
+
+/* role line under the name (was unstyled) */
+.chips-row{margin:0 0 14px;min-height:1.7em}
+.chips-row .chip{color:var(--acc);font-weight:600;font-size:1.1rem}
+.chips-row .dot{display:none}
+/* light theme: depth instead of flat paper */
+:root[data-theme=light] .c:hover{background:#fff;box-shadow:0 14px 34px -22px rgba(20,30,70,.35)}
+:root[data-theme=light] .btn.primary:hover{filter:brightness(.94)}
+:root[data-theme=light] .tags span,:root[data-theme=light] .pills span{background:rgba(15,118,110,.09)}
+/* mobile: real cards, readable text, obvious accordion */
+@media(max-width:980px){
+  .group{gap:12px}
+  .c,.c:hover{margin:0;padding:18px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  :root[data-theme=light] .c{box-shadow:0 1px 2px rgba(20,30,70,.05),0 12px 26px -20px rgba(20,30,70,.22)}
+  .about .wd{opacity:1}
+  .h .hint{display:block;font-size:11px;white-space:nowrap}
+  .xhead .chev{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:0;color:var(--text)}
+  .xhead .chev::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  .xcard{overflow:hidden}
+  .stat .n{font-size:1.75rem}
+}
+/* PDF preview: full-screen on phones */
+@media(max-width:700px){
+  .pv-backdrop{padding:0}
+  .pv-modal{max-height:100dvh;height:100dvh;border-radius:0;border:0}
+  .pv-bar{gap:6px;padding:8px 10px}
+  .pv-link{font-size:13px;padding:6px 4px}.pv-dl{padding:7px 11px;font-size:13px}
+}
