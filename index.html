@@ -50,14 +50,9 @@
       <div class="cta">
         <a class="btn primary" id="cta-tg" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
         <a class="btn" id="cta-li" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-        <div class="pdf-wrap">
-          <button id="pdf-btn" class="btn" aria-haspopup="true" aria-expanded="false"><span data-i="downloadPdf"></span> <span aria-hidden="true">↓</span></button>
-          <div id="pdf-menu" class="pdf-menu hidden" role="menu">
-            <a role="menuitem" href="pdf/Begzhan_Maxamatxanov_CV_RU.pdf" download><span>Русский</span><span class="tag">RU · PDF</span></a>
-            <a role="menuitem" href="pdf/Begzhan_Maxamatxanov_CV_EN.pdf" download><span>English</span><span class="tag">EN · PDF</span></a>
-          </div>
-        </div>
+        <button id="pdf-btn" class="btn" aria-haspopup="dialog"><span data-i="viewPdf"></span> <span aria-hidden="true">→</span></button>
       </div>
+      <p class="about" id="about-line"></p>
       <p class="meta" id="meta"></p>
     </section>
 
@@ -77,6 +72,19 @@
     <a href="#stack" data-i="tStack"></a>
     <a href="#elsewhere" data-i="tContact"></a>
   </nav>
+
+  <div id="pv" class="pv-backdrop hidden no-print" role="dialog" aria-modal="true" aria-label="PDF preview">
+    <div class="pv-modal">
+      <div class="pv-bar">
+        <span class="lang" role="group" aria-label="PDF language"><button data-pv="ru">RU</button><button data-pv="en">EN</button></span>
+        <span class="pv-grow"></span>
+        <a id="pv-open" class="pv-link" target="_blank" rel="noopener"><span data-i="openTab"></span> ↗</a>
+        <a id="pv-dl" class="btn primary pv-dl" download><span data-i="download"></span> ↓</a>
+        <button id="pv-close" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <iframe id="pv-frame" title="CV PDF"></iframe>
+    </div>
+  </div>
 
   <div id="cmdk" class="cmdk-backdrop hidden no-print" role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="cmdk-modal">

@@ -21,6 +21,7 @@
     $('#brand').textContent = d.name;
     $('#role').textContent = d.role;
     $('#tagline').textContent = d.tagline;
+    $('#about-line').textContent = d.about;
     $('#meta').textContent = d.meta;
     $('#hint').textContent = d.ui.hint;
     $('#year').textContent = new Date().getFullYear();
@@ -103,9 +104,22 @@
   $('#theme-btn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
   // PDF menu
-  const pdfBtn = $('#pdf-btn'), pdfMenu = $('#pdf-menu');
-  pdfBtn.addEventListener('click', e => { e.stopPropagation(); const h = pdfMenu.classList.toggle('hidden'); pdfBtn.setAttribute('aria-expanded', !h); });
-  document.addEventListener('click', () => { pdfMenu.classList.add('hidden'); pdfBtn.setAttribute('aria-expanded', false); });
+  // PDF preview modal
+  const PDF = l => `pdf/Begzhan_Maxamatxanov_CV_${l.toUpperCase()}.pdf`;
+  const pv = $('#pv'), pvFrame = $('#pv-frame');
+  function showPdf(l) {
+    const url = PDF(l);
+    pvFrame.src = `${url}#view=FitH`;
+    $('#pv-open').href = url; $('#pv-dl').href = url;
+    pv.querySelectorAll('[data-pv]').forEach(b => b.classList.toggle('on', b.dataset.pv === l));
+  }
+  function openPdf(l = lang) { pv.classList.remove('hidden'); showPdf(l); document.body.style.overflow = 'hidden'; $('#pv-close').focus(); }
+  function closePdf() { pv.classList.add('hidden'); pvFrame.src = 'about:blank'; document.body.style.overflow = ''; }
+  $('#pdf-btn').addEventListener('click', () => openPdf());
+  $('#pv-close').addEventListener('click', closePdf);
+  pv.addEventListener('click', e => { if (e.target === pv) closePdf(); });
+  pv.querySelectorAll('[data-pv]').forEach(b => b.addEventListener('click', () => showPdf(b.dataset.pv)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pv.classList.contains('hidden')) closePdf(); });
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
   // Command palette
@@ -118,7 +132,7 @@
     return [
       [u.impact, '#', go('impact')], [u.experience, '#', go('work')], [u.skills, '#', go('stack')], [u.education, '#', go('education')],
       ['Русский', 'lang', () => setLang('ru')], ['English', 'lang', () => setLang('en')], [u.theme, 'theme', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')],
-      ['PDF · RU', '↓', () => { location.href = 'pdf/Begzhan_Maxamatxanov_CV_RU.pdf'; }], ['PDF · EN', '↓', () => { location.href = 'pdf/Begzhan_Maxamatxanov_CV_EN.pdf'; }],
+      ['PDF · RU', '→', () => openPdf('ru')], ['PDF · EN', '→', () => openPdf('en')],
       ['Telegram', '↗', open(CV.links.telegram)], ['LinkedIn', '↗', open(CV.links.linkedin)], ['GitHub', '↗', open(CV.links.github)],
     ];
   };
@@ -159,5 +173,6 @@
     addEventListener('resize', init); init(); draw();
   })();
 
-  lang = initialLang(); render(); tick(); setInterval(tick, 15000);
+  lang = initialLang(); render(); tick();
+  if (location.hash === '#pdf') openPdf(); setInterval(tick, 15000);
 })();

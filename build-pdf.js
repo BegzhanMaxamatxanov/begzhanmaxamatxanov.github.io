@@ -18,7 +18,7 @@ function page(lang) {
   return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(d.name)} CV</title><style>${css}</style></head><body>
 <h1>${esc(d.name)}</h1><div class="role">${esc(d.role)}</div>
 <div class="contact">${esc(d.meta.split(' · ')[0])} · <a href="${CV.links.telegram}">Telegram @begzhan_maxamatxanov</a> · <a href="${CV.links.linkedin}">LinkedIn</a> · <a href="${CV.links.github}">GitHub</a></div>
-<h2>${lang === 'ru' ? 'О себе' : 'Summary'}</h2><p class="sum">${esc(d.tagline)}</p>
+<h2>${lang === 'ru' ? 'О себе' : 'Summary'}</h2><p class="sum">${esc(d.tagline)} ${esc(d.about)}</p>
 <h2>${esc(u.impact)}</h2><ul>${d.impact.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul>
 <h2>${lang === 'ru' ? 'Опыт работы' : 'Experience'}</h2>${jobs}
 <h2>${lang === 'ru' ? 'Навыки' : 'Skills'}</h2>${d.skills.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}
