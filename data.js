@@ -7,7 +7,7 @@ const CV = {
   },
   ru: {
     name: 'Бегжан Махаматханов',
-    role: 'Senior C#/.NET-разработчик (Backend)',
+    role: 'C#/.NET-разработчик (Backend)',
     tagline: 'Беру backend для платежей и налоговых документов от идеи до продакшена и отвечаю за результат. Создаю сервисы с нуля, держу платформу на 300+ парков, проектирую так, чтобы деньги и юридические документы не дублировались и не терялись. 4+ года в платёжной компании, банке и финансовых системах.',
     meta: 'Ташкент · переезд: Алматы, Астана, Бишкек · разрешение на работу: Казахстан, Кыргызстан, Россия, Таджикистан, Узбекистан',
     ui: { tImpact: 'итоги', tWork: 'опыт', tStack: 'стек', tContact: 'связь', work: 'опыт', about: 'о себе', stack: 'стек', downloadPdf: 'скачать pdf', impact: 'ключевые результаты', experience: 'опыт работы', skills: 'навыки', education: 'образование', languages: 'языки и сертификаты', elsewhere: 'контакты', inCity: 'в ташкенте', expandHint: 'нажмите на строку, чтобы раскрыть', present: 'настоящее время', cmdPlaceholder: 'Перейти к…', navigate: '↑↓ выбор', select: '↵ открыть', close: 'esc закрыть', theme: 'Сменить тему', copy: 'копировать', hint: 'нажмите ⌘K / Ctrl+K' },
@@ -59,7 +59,7 @@ const CV = {
   },
   en: {
     name: 'Begzhan Maxamatxanov',
-    role: 'Senior C#/.NET Developer (Backend)',
+    role: 'C#/.NET Developer (Backend)',
     tagline: 'I take payment and tax-document backends from idea to production and own the result. I build services from scratch, run a platform of 300+ parks, and design so that money and legal documents are never duplicated or lost. 4+ years in payments, banking and financial systems.',
     meta: 'Tashkent · open to relocation: Almaty, Astana, Bishkek · work permit: Kazakhstan, Kyrgyzstan, Russia, Tajikistan, Uzbekistan',
     ui: { tImpact: 'impact', tWork: 'work', tStack: 'stack', tContact: 'contact', work: 'work', about: 'about', stack: 'stack', downloadPdf: 'download pdf', impact: 'selected impact', experience: 'work', skills: 'stack', education: 'education', languages: 'languages & certs', elsewhere: 'elsewhere', inCity: 'in tashkent', expandHint: 'click a row to expand', present: 'present', cmdPlaceholder: 'Jump to…', navigate: '↑↓ navigate', select: '↵ select', close: 'esc close', theme: 'Toggle theme', copy: 'copy', hint: 'press ⌘K / Ctrl+K' },
