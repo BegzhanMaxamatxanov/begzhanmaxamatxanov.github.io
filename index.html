@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Махаматханов Бегжан — C#/.NET-разработчик</title>
+<meta name="description" content="Махаматханов Бегжан — C#/.NET-разработчик">
+<meta name="robots" content="index, follow">
+<style>:root{color-scheme:light dark;--fg:#1a1a1a;--bg:#fff;--mut:#555;--acc:#0b57d0;--line:#e3e3e3}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#16181c;--mut:#a0a4ab;--acc:#8ab4f8;--line:#2d3138}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{max-width:820px;margin:0 auto;padding:14px 20px 0;display:flex;justify-content:flex-end;gap:16px;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:8px 20px 56px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.9rem;line-height:1.2;margin:16px 0 6px}
+h2{font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 2px}
+p{margin:6px 0}ul{margin:6px 0;padding-left:20px}li{margin:5px 0}
+.contacts{color:var(--mut)}
+@media print{.bar{display:none}body{font-size:10.5pt;background:#fff;color:#000}a{color:#000}h2{margin-top:16px}main{padding:0}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="en/">EN</a><a href="pdf/Begzhan_Makhamatkhanov_CV_RU.pdf">Скачать PDF</a></nav>
+<main>
+<h1>Махаматханов Бегжан — C#/.NET-разработчик (Backend)</h1>
+<p>C# · ASP.NET Core · EF Core · MS SQL Server · PostgreSQL · Redis · Docker · xUnit</p>
+<p>Ташкент · переезд: Алматы, Астана, Бишкек · разрешение на работу: Казахстан, Кыргызстан, Россия, Таджикистан</p>
+<p class="contacts"><a href="https://t.me/begzhan_maxamatxanov">Telegram @begzhan_maxamatxanov</a> · <a href="https://www.linkedin.com/in/begzhan-maxamatxanov-0287a4316">LinkedIn</a></p>
+<h2>О себе</h2>
+<p>C#/.NET-разработчик, 4+ года в платёжной компании, банке и финансовых системах. Строю надёжный backend для платежей и налоговых документов: защита от дублей, контроль лимитов и доступа.</p>
+<h2>Ключевые результаты</h2>
+<ul>
+<li><strong>Ипотечных клиентов больше чем на половину, срок выдачи ~3 дня вместо 14–21:</strong> реализовал решение продакт-оунера: скоринг по заявленному доходу, залог квартиры; решение по заявке за &lt;5 минут.</li>
+<li><strong>300+ активных парков на одной платформе:</strong> multi-tenant SaaS для таксопарков.</li>
+<li><strong>Расходы парков на выплаты водителям снизились с ~12% до ~2%:</strong> 188 парков, ~130 млрд сум выплат и ~5,5 тыс. счетов-фактур в месяц, отправка защищена от дублей, объём растёт.</li>
+</ul>
+<h2>Навыки</h2>
+<ul>
+<li><strong>Backend:</strong> C#, .NET (Framework, Core, 7–10), ASP.NET Core, Entity Framework Core, LINQ, async/await, многопоточность</li>
+<li><strong>Базы данных:</strong> MS SQL Server, PostgreSQL, Redis, T-SQL, оптимизация запросов</li>
+<li><strong>Архитектура:</strong> REST API, Clean Architecture, multi-tenant, идемпотентность</li>
+<li><strong>Безопасность:</strong> JWT и refresh-токены с ротацией, HMAC-подписи, политики доступа</li>
+<li><strong>Инструменты:</strong> xUnit, Moq, Git, GitLab CI/CD, Docker, Scrum</li>
+<li><strong>Интеграции:</strong> Yandex.Fleet, Wildberries, Multibank EDI (ЭСФ / Soliq.uz), банковские REST API, Creatio CRM</li>
+</ul>
+<h2>Опыт работы</h2>
+<h3>MULTICARD PAYMENT, Ташкент — C#/.NET-разработчик</h3>
+<p>Октябрь 2025 — настоящее время · платёжные системы, финтех</p>
+<p><strong>AutoInvoice</strong> — отправка юридически значимых счетов-фактур (ЭСФ) через Multibank EDI; создал сервис, основной разработчик; в эксплуатации, ~5,5 тыс. ЭСФ в месяц</p>
+<ul>
+<li><strong>Отправка счетов-фактур защищена от дублей,</strong> хотя API без idempotency key: concurrency token, heartbeat, уникальные индексы; право водителя на выплату проверяется до отправки</li>
+<li><strong>Сбои отправки проверены тестами:</strong> неизвестный исход ответа Multibank удерживает счёт от повтора, остановка хоста посреди отправки, отклонённый документ, правки данных во время отправки; ~1560 тестов, GitLab CI</li>
+</ul>
+<p><strong>Taxi Fleet Platform</strong> — multi-tenant SaaS для таксопарков (отдельная БД на партнёра), 300+ активных парков; платформа создана до меня, сейчас основной разработчик</p>
+<ul>
+<li><strong>Устранил гонку при создании черновиков счетов,</strong> из-за которой падал запрос списка (ошибка SQL 8623)</li>
+</ul>
+<p><strong>MultiDriver: интеграция с Wildberries</strong> — реализовал сам</p>
+<ul>
+<li><strong>Блокировки со стороны Wildberries стали реже:</strong> общий rate-limit throttle (Retry-After, jitter), TTL-кеш</li>
+</ul>
+<p><strong>DriverOnboarding</strong> — регистрация водителей на платформах Wildberries и Yandex; создал сервис, основной разработчик; в активной разработке, в продакшен пока не запущен; Wildberries и Yandex проверены на тестовых (fake) API</p>
+<ul>
+<li><strong>Отправка в Wildberries защищена от двойной регистрации,</strong> хотя у кабинета нет idempotency key: состояние «неизвестный исход» блокирует слепой повтор, один активный воркер (блокировка SQL Server)</li>
+<li><strong>Дубли регистраций отклоняет сама база:</strong> уникальные индексы на паспорт, телефон, ПИНФЛ и права; проверяются в GitLab CI на реальном SQL Server</li>
+<li><strong>Тесты проверяют не только логику:</strong> HTTP-тесты настоящего хоста, сборка DI всех хостов, защита каждого маршрута админки, один активный воркер, очередь отправки по паркам; ~3000 тестов</li>
+</ul>
+<p>Стек (Multicard): C#, .NET 10, ASP.NET Core, EF Core, MS SQL Server, Blazor WebAssembly, JWT, Serilog, FluentValidation, Telegram Bot API, xUnit, Moq, Docker, GitLab CI</p>
+<h3>АКБ Агробанк, Ташкент — C#/.NET-разработчик</h3>
+<p>Октябрь 2024 — Октябрь 2025 · банк, ипотечный андеррайтинг</p>
+<ul>
+<li><strong>Автоскоринг по заявленному доходу вместо справок:</strong> реализовал решение продакт-оунера: обеспечение — залог самой квартиры; пенсионеры и военные, до 4 заёмщиков</li>
+<li><strong>Срок выдачи ипотеки сократился с 14–21 дней до ~3:</strong> decision pipeline на .NET и Creatio CRM, решение за &lt;5 минут; документы (дифференцированный график, льготный период, QR-код, подпись) заполняются автоматически по данным ГНК, сотруднику банка остаётся распечатать; запись в АБС</li>
+</ul>
+<p>Стек: C#, .NET Framework, Creatio CRM, PostgreSQL, Redis, REST API, Scrum</p>
+<h3>Smart Solutions Personnel, Алматы — C#/.NET-разработчик</h3>
+<p>Сентябрь 2022 — Сентябрь 2024 · внутренние финансовые системы</p>
+<ul>
+<li><strong>Отчётность формируется за 15–20 минут вместо 4–6 часов:</strong> переписана SQL-агрегация данных из нескольких источников</li>
+<li><strong>Сверка платежей и ввод банковских выписок автоматизированы:</strong> reconciliation engine на банковских REST API, ETL-pipeline</li>
+</ul>
+<p>Стек: C#, ASP.NET Core MVC, MS SQL Server, Redis, JavaScript, xUnit</p>
+<h2>Образование</h2>
+<p>Chirchiq professional college, 2023 — электроинженер (Electric Power Engineering), среднее специальное</p>
+<p>Сертификаты: SberUniversity Agile Scrum, 2025 · Creatio Developer (advanced), 2025 · HackerRank C# и SQL, 2024 · freeCodeCamp Foundational C# with Microsoft, 2024 · PDP Academy .NET Backend Development, 2023 · Anthropic Claude Academy (Claude Code, MCP), 2026</p>
+<h2>Языки</h2>
+<p>Русский, узбекский — C2 · Казахский — родной · Английский, кыргызский — B2</p>
+</main>
+</body>
+</html>

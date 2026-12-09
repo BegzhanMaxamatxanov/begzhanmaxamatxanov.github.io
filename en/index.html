@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Begzhan Makhamatkhanov — C#/.NET Developer</title>
+<meta name="description" content="Begzhan Makhamatkhanov — C#/.NET Developer">
+<meta name="robots" content="index, follow">
+<style>:root{color-scheme:light dark;--fg:#1a1a1a;--bg:#fff;--mut:#555;--acc:#0b57d0;--line:#e3e3e3}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#16181c;--mut:#a0a4ab;--acc:#8ab4f8;--line:#2d3138}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{max-width:820px;margin:0 auto;padding:14px 20px 0;display:flex;justify-content:flex-end;gap:16px;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:8px 20px 56px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:1.9rem;line-height:1.2;margin:16px 0 6px}
+h2{font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 2px}
+p{margin:6px 0}ul{margin:6px 0;padding-left:20px}li{margin:5px 0}
+.contacts{color:var(--mut)}
+@media print{.bar{display:none}body{font-size:10.5pt;background:#fff;color:#000}a{color:#000}h2{margin-top:16px}main{padding:0}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../">RU</a><a href="../pdf/Begzhan_Makhamatkhanov_CV_EN.pdf">Download PDF</a></nav>
+<main>
+<h1>Begzhan Makhamatkhanov — C#/.NET Developer (Backend)</h1>
+<p>C# · ASP.NET Core · EF Core · MS SQL Server · PostgreSQL · Redis · Docker · xUnit</p>
+<p>Tashkent, Uzbekistan · open to relocation: Almaty, Astana, Bishkek · work permit: Kazakhstan, Kyrgyzstan, Russia, Tajikistan</p>
+<p class="contacts"><a href="https://t.me/begzhan_maxamatxanov">Telegram @begzhan_maxamatxanov</a> · <a href="https://www.linkedin.com/in/begzhan-maxamatxanov-0287a4316">LinkedIn</a></p>
+<h2>Professional Summary</h2>
+<p>C#/.NET backend developer with 4+ years in payments, banking and financial systems. Builds reliable backends for payments and tax documents: protection from duplicates, limit and access control, multi-tenant SaaS for 300+ active parks. Mortgages for clients without official income: client flow up by more than half, issuance time cut from 14–21 days to ~3. Built AutoInvoice (in production: 188 parks, ~5.5 thousand e-invoices and ~130 billion UZS of driver payouts a month; parks’ payout costs down from ~12% to ~2%) and DriverOnboarding (in development).</p>
+<h2>Skills</h2>
+<ul>
+<li><strong>Backend:</strong> C#, .NET (Framework, Core, 7–10), ASP.NET Core, Entity Framework Core, LINQ, async/await, multithreading</li>
+<li><strong>Databases:</strong> MS SQL Server, PostgreSQL, Redis, T-SQL, query optimization</li>
+<li><strong>Architecture:</strong> REST API, Clean Architecture, multi-tenant, idempotency</li>
+<li><strong>Security:</strong> JWT and rotating refresh tokens, HMAC signatures, authorization policies</li>
+<li><strong>Tooling:</strong> xUnit, Moq, Git, GitLab CI/CD, Docker, Scrum</li>
+<li><strong>Integrations:</strong> Yandex.Fleet, Wildberries, Multibank EDI (e-invoices / Soliq.uz), bank REST APIs, Creatio CRM</li>
+</ul>
+<h2>Professional Experience</h2>
+<h3>MULTICARD PAYMENT | C#/.NET Developer | Oct 2025 – Present</h3>
+<p>Tashkent · payments, fintech</p>
+<p><strong>AutoInvoice</strong> — legally significant e-invoices via Multibank EDI; created the service, primary developer; in production, ~5.5 thousand e-invoices a month</p>
+<ul>
+<li><strong>Invoice sending is protected from duplicates although the API has no idempotency key:</strong> concurrency token, heartbeat, unique indexes; payout eligibility checked before sending</li>
+<li><strong>Sending failures are covered by tests:</strong> unknown Multibank outcome holds the invoice back from a retry, host stop mid-send, rejected document, data edited during a send; ~1,560 tests, GitLab CI</li>
+</ul>
+<p><strong>Taxi Fleet Platform</strong> — multi-tenant SaaS for taxi parks (database per partner), 300+ active parks; built before I joined, now the primary developer</p>
+<ul>
+<li><strong>Fixed a race when creating draft invoices</strong> that crashed the list request (SQL error 8623)</li>
+</ul>
+<p><strong>MultiDriver: Wildberries integration</strong> — implemented by me</p>
+<ul>
+<li><strong>Fewer Wildberries blocks:</strong> shared rate-limit throttle (Retry-After, jitter), TTL cache</li>
+</ul>
+<p><strong>DriverOnboarding</strong> — driver registration on Wildberries and Yandex; created the service, primary developer; in active development, not in production; Wildberries and Yandex tested against fake APIs</p>
+<ul>
+<li><strong>Wildberries submission is protected from double registration although the cabinet has no idempotency key:</strong> an “unknown outcome” state blocks blind retries; one active worker via a SQL Server application lock</li>
+<li><strong>Duplicate registrations are refused by the database itself:</strong> unique indexes on passport, phone, PINFL and licence; checked in GitLab CI against a real SQL Server</li>
+<li><strong>Tests check more than logic:</strong> HTTP tests of the real host, DI validation of every host, a section gate on every admin route, a single active worker, per-park send queue; ~3,000 tests</li>
+</ul>
+<p>Stack (Multicard): C#, .NET 10, ASP.NET Core, EF Core, MS SQL Server, Blazor WebAssembly, JWT, Serilog, FluentValidation, Telegram Bot API, xUnit, Moq, Docker, GitLab CI</p>
+<h3>AKB Agrobank | C#/.NET Developer | Oct 2024 – Oct 2025</h3>
+<p>Tashkent · bank, mortgage underwriting automation</p>
+<ul>
+<li><strong>Automated scoring by declared income instead of income certificates:</strong> implemented the product owner’s decision: the apartment itself is the collateral; pensioners and military, up to 4 borrowers</li>
+<li><strong>Mortgage issuance time cut from 14–21 days to ~3:</strong> decision pipeline on .NET and Creatio CRM, decision in &lt;5 minutes; documents (differential schedule, grace period, QR code, signature) auto-filled from State Tax Committee data, so the bank employee only prints them; posting to the core banking system (ABS)</li>
+</ul>
+<p>Stack: C#, .NET Framework, Creatio CRM, PostgreSQL, Redis, REST API, Scrum</p>
+<h3>Smart Solutions Personnel | C#/.NET Developer | Sep 2022 – Sep 2024</h3>
+<p>Almaty · internal financial systems</p>
+<ul>
+<li><strong>Financial reports from several sources in 15–20 minutes instead of 4–6 hours:</strong> rewrote the SQL aggregation</li>
+<li><strong>Automated payment reconciliation and bank statement entry:</strong> reconciliation engine over bank REST APIs, ETL pipeline</li>
+</ul>
+<p>Stack: C#, ASP.NET Core MVC, MS SQL Server, Redis, JavaScript, xUnit</p>
+<h2>Education</h2>
+<p>Chirchiq Professional College, 2023 — Electric Power Engineering (Electrical Engineer), secondary vocational</p>
+<p>Certifications: SberUniversity Agile Scrum, 2025 · Creatio Developer (advanced), 2025 · HackerRank C# and SQL, 2024 · freeCodeCamp Foundational C# with Microsoft, 2024 · PDP Academy .NET Backend Development, 2023 · Anthropic Claude Academy (Claude Code, MCP), 2026</p>
+<h2>Languages</h2>
+<p>Russian, Uzbek — C2 · Kazakh — native · English, Kyrgyz — B2</p>
+</main>
+</body>
+</html>
