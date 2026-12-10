@@ -7,6 +7,9 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = matchMedia('(hover: hover)').matches;
   let lang = 'ru', typedOnce = false;
+  // Apple devices use ⌘ for app shortcuts, everything else uses Ctrl.
+  const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent);
+  const PALETTE_SHORTCUT_LABEL = isApple ? '⌘K' : 'Ctrl+K';
 
   /** Initial language: ?lang= → saved → browser. */
   function initialLang() {
@@ -45,7 +48,7 @@
     $('#tagline').textContent = d.tagline;
     $('#about-line').innerHTML = d.about.split(' ').map(w => `<span class="wd">${esc(w)}</span>`).join(' ');
     $('#meta').textContent = d.meta;
-    $('#hint').textContent = d.ui.hint;
+    $('#hint').textContent = d.ui.hint.replace('{shortcut}', PALETTE_SHORTCUT_LABEL);
     $('#year').textContent = new Date().getFullYear();
     $('#cta-tg').href = CV.links.telegram; $('#cta-li').href = CV.links.linkedin; $('#cta-gh').href = CV.links.github;
     $('#cmdk-input').placeholder = d.ui.cmdPlaceholder;
@@ -198,11 +201,13 @@
   function run(i) { const c = items[i]; if (c) { closeCmd(); c[2](); } }
   function openCmd() { cmdk.classList.remove('hidden'); input.value = ''; sel = 0; drawCmd(); input.focus(); }
   function closeCmd() { cmdk.classList.add('hidden'); }
+  $('#cmdk-btn').textContent = PALETTE_SHORTCUT_LABEL;
   $('#cmdk-btn').addEventListener('click', openCmd);
   cmdk.addEventListener('click', e => { if (e.target === cmdk) closeCmd(); });
   input.addEventListener('input', () => { sel = 0; drawCmd(); });
   document.addEventListener('keydown', e => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdk.classList.contains('hidden') ? openCmd() : closeCmd(); return; }
+    const paletteModifier = isApple ? e.metaKey : e.ctrlKey;
+    if (paletteModifier && !e.altKey && !e.shiftKey && e.code === 'KeyK') { e.preventDefault(); cmdk.classList.contains('hidden') ? openCmd() : closeCmd(); return; }
     if (e.key === 'Escape') { if (!pv.classList.contains('hidden')) closePdf(); else closeCmd(); return; }
     if (cmdk.classList.contains('hidden')) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % items.length; drawCmd(); }
