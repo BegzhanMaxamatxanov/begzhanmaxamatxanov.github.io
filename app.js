@@ -52,6 +52,7 @@
     $('#year').textContent = new Date().getFullYear();
     $('#cta-tg').href = CV.links.telegram; $('#cta-li').href = CV.links.linkedin; $('#cta-gh').href = CV.links.github;
     $('#cmdk-input').placeholder = d.ui.cmdPlaceholder;
+    $('#cmdk-input').setAttribute('aria-label', d.ui.cmdPlaceholder);
     $$('[data-i]').forEach(n => { n.textContent = d.ui[n.dataset.i]; });
     $$('.lang button[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
 
@@ -183,7 +184,7 @@
 
   // ---- command palette
   const cmdk = $('#cmdk'), input = $('#cmdk-input'), listEl = $('#cmdk-list');
-  let items = [], sel = 0;
+  let items = [], sel = 0, focusBeforeOpen = null;
   const commands = () => {
     const u = CV[lang].ui, go = id => () => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), open = url => () => window.open(url, '_blank', 'noopener');
     return [
@@ -196,12 +197,23 @@
   function drawCmd() {
     const q = input.value.trim().toLowerCase();
     items = commands().filter(c => c[0].toLowerCase().includes(q)); sel = Math.min(sel, Math.max(items.length - 1, 0));
-    listEl.replaceChildren(...items.map((c, i) => { const li = el('li', i === sel ? 'sel' : '', `<span>${esc(c[0])}</span><small>${esc(c[1])}</small>`); li.addEventListener('click', () => run(i)); return li; }));
+    listEl.replaceChildren(...items.map((c, i) => {
+      const li = el('li', i === sel ? 'sel' : '', `<span>${esc(c[0])}</span><small>${esc(c[1])}</small>`);
+      li.id = `cmdk-opt-${i}`; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === sel);
+      li.addEventListener('click', () => run(i)); return li;
+    }));
+    // Screen readers announce the highlighted option while focus stays in the input.
+    if (items.length) input.setAttribute('aria-activedescendant', `cmdk-opt-${sel}`); else input.removeAttribute('aria-activedescendant');
   }
   function run(i) { const c = items[i]; if (c) { closeCmd(); c[2](); } }
-  function openCmd() { cmdk.classList.remove('hidden'); input.value = ''; sel = 0; drawCmd(); input.focus(); }
-  function closeCmd() { cmdk.classList.add('hidden'); }
+  function openCmd() { focusBeforeOpen = document.activeElement; cmdk.classList.remove('hidden'); input.value = ''; sel = 0; drawCmd(); input.focus(); }
+  function closeCmd() {
+    if (cmdk.classList.contains('hidden')) return;
+    cmdk.classList.add('hidden');
+    focusBeforeOpen?.focus?.(); focusBeforeOpen = null;
+  }
   $('#cmdk-btn').textContent = PALETTE_SHORTCUT_LABEL;
+  $('#cmdk-btn').setAttribute('aria-keyshortcuts', isApple ? 'Meta+K' : 'Control+K');
   $('#cmdk-btn').addEventListener('click', openCmd);
   cmdk.addEventListener('click', e => { if (e.target === cmdk) closeCmd(); });
   input.addEventListener('input', () => { sel = 0; drawCmd(); });
