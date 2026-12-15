@@ -14,7 +14,7 @@ const CV = {
     ui: { tImpact: 'итоги', tWork: 'опыт', tStack: 'стек', tContact: 'связь', work: 'опыт', about: 'о себе', stack: 'стек', viewPdf: 'смотреть PDF', openTab: 'открыть', download: 'скачать', impact: 'ключевые результаты', experience: 'опыт работы', skills: 'навыки', education: 'образование', languages: 'языки и сертификаты', elsewhere: 'контакты', inCity: 'в ташкенте', expandHint: 'нажмите на строку, чтобы раскрыть', present: 'настоящее время', cmdPlaceholder: 'Перейти к…', navigate: '↑↓ выбор', select: '↵ открыть', close: 'esc закрыть', theme: 'Сменить тему', copy: 'копировать', hint: 'нажмите {shortcut}' },
     impact: [
       ['14–21 → ~3 дня', 'Выдача ипотеки в банке: решение по заявке за <5 минут, клиентов больше чем на половину. Реализовал скоринг по заявленному доходу и весь decision pipeline.', 'АКБ Агробанк'],
-      ['~2× меньше запросов к БД', 'Нашёл причину перегрузки базы на платформе с 300+ парков: воркер на каждом цикле опрашивал БД по статусам транзакций. Часть состояния перенёс в кэш: запросов стало вдвое меньше и более.', 'MultiDriver'],
+      ['Снизил нагрузку на БД', 'Нашёл причину перегрузки базы на платформе с 300+ парков: таймер каждые 2 минуты обращался к БД по каждому парку, хотя задач почти не было. Перенёс состояние в кэш в памяти: парки без задач больше не нагружают базу.', 'MultiDriver'],
       ['~12% → ~2%', 'Налоговые расходы парков на выплаты водителям, за счёт автоматизации ЭСФ. Запустил с нуля направление ЭСФ: 188 парков, ~5,5 тыс. счетов-фактур и ~130 млрд сум выплат в месяц.', 'AutoInvoice'],
     ],
     experience: [
@@ -23,7 +23,7 @@ const CV = {
         projects: [
           { name: 'MultiDriver', desc: 'multi-tenant SaaS для таксопарков (отдельная БД на партнёра), 300+ активных парков; основной разработчик', bullets: [
             ['Построил и запустил в продакшен интеграцию с Wildberries. До этого платформа работала только с Yandex.', 'Второй маркетплейс как канал для парков и водителей: существенно вырос доход компании'],
-            ['Сократил число запросов к базе примерно вдвое и более (≥50%), база перестала быть узким местом.', 'Воркер статусов транзакций на каждом цикле спрашивал у БД, сколько транзакций осталось, на какой они стадии и успешны ли. Часть этого состояния перенёс в кэш, лишние обращения к БД убрал'],
+            ['Снял перегрузку БД: парки без задач больше не обращаются к базе.', 'Таймер каждые 2 минуты делал запросы по каждому парку впустую. Состояние ожидающих транзакций перенёс в in-memory кэш .NET: в БД идём только за парками с реальной работой'],
             ['Снизил блокировки со стороны Wildberries в момент резкого роста числа парков.', 'Общий rate-limit throttle (Retry-After, jitter), TTL-кеш и воркер обновления и проверки данных: раньше блокировки были постоянными и ни один запрос не проходил, теперь около одной в день, и платформа их переживает без последствий'],
             ['Нашёл и закрыл гонку при создании черновиков счетов в продакшене,', 'из-за которой падал список счетов (SQL 8623)'] ] },
           { name: 'AutoInvoice', desc: 'отправка юридически значимых счетов-фактур (ЭСФ) через Multibank EDI; создал сервис с нуля, в эксплуатации', bullets: [
@@ -68,7 +68,7 @@ const CV = {
     ui: { tImpact: 'impact', tWork: 'work', tStack: 'stack', tContact: 'contact', work: 'work', about: 'about', stack: 'stack', viewPdf: 'view PDF', openTab: 'open', download: 'download', impact: 'selected impact', experience: 'work', skills: 'stack', education: 'education', languages: 'languages & certs', elsewhere: 'elsewhere', inCity: 'in tashkent', expandHint: 'click a row to expand', present: 'present', cmdPlaceholder: 'Jump to…', navigate: '↑↓ navigate', select: '↵ select', close: 'esc close', theme: 'Toggle theme', copy: 'copy', hint: 'press {shortcut}' },
     impact: [
       ['14–21 → ~3 days', 'Mortgage issuance at a bank: decision in <5 minutes, client flow up by more than half. Implemented the income-based scoring and the whole decision pipeline.', 'AKB Agrobank'],
-      ['~2× fewer DB queries', 'Found the cause of database overload on a platform with 300+ parks: a worker polled the DB on every cycle for transaction statuses. Moved part of the state into a cache: half as many queries, or fewer.', 'MultiDriver'],
+      ['Reduced database load', 'Found the cause of database overload on a platform with 300+ parks: a timer queried the database for every park every 2 minutes, although there was almost never work. Moved the state into an in-memory cache, so parks without work no longer load the database.', 'MultiDriver'],
       ['~12% → ~2%', 'Parks’ tax cost of driver payouts, through e-invoicing automation. Launched e-invoicing from scratch: 188 parks, ~5.5 thousand e-invoices and ~130 billion UZS of payouts a month.', 'AutoInvoice'],
     ],
     experience: [
@@ -77,7 +77,7 @@ const CV = {
         projects: [
           { name: 'MultiDriver', desc: 'multi-tenant SaaS for taxi parks (database per partner), 300+ active parks; primary developer', bullets: [
             ['Built and launched the Wildberries integration in production. Before it, the platform worked only with Yandex.', 'A second marketplace as a channel for parks and drivers: the company’s revenue grew significantly'],
-            ['Cut database queries by about half or more (≥50%); the database stopped being the bottleneck.', 'A transaction-status worker asked the DB on every cycle how many transactions were left, at which stage and whether they succeeded. I moved part of that state into a cache and removed the redundant DB calls'],
+            ['Removed a database overload: parks without work no longer query the database.', 'A timer ran queries for every park every 2 minutes for nothing. I moved the waiting-transaction state into the .NET in-memory cache, so the database is queried only for parks with real work'],
             ['Reduced the Wildberries blocks as the number of parks grew sharply.', 'Shared rate-limit throttle (Retry-After, jitter), TTL cache and a worker that updates and checks data: from constant blocks with no request getting through to about one a day, which the platform absorbs without impact'],
             ['Found and fixed a production race when creating draft invoices', 'that crashed the invoice list (SQL error 8623)'] ] },
           { name: 'AutoInvoice', desc: 'legally significant e-invoices via Multibank EDI; built the service from scratch, in production', bullets: [
