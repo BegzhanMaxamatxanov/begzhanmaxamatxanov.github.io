@@ -31,7 +31,8 @@ const CV = {
             ['Спроектировал отправку без дублей поверх API без idempotency key:', 'concurrency token, heartbeat, уникальные индексы, проверка права на выплату до отправки. Юридический документ не уходит дважды'],
             ['Закрыл отказные сценарии тестами (GitLab CI):', 'неизвестный ответ Multibank, остановка хоста посреди отправки, отклонённый документ, правки данных во время отправки'] ] },
           { name: 'DriverOnboarding', desc: 'регистрация водителей на Wildberries и Yandex; создал сервис, единственный автор; в активной разработке, в продакшен пока не запущен', bullets: [
-            ['Интеграция с Wildberries сделана без публичной документации:', 'записал действия в кабинете в HAR-файлы, прочитал JavaScript кабинета, чтобы воспроизвести шифрование запросов, и написал клиент, работающий с реальным кабинетом; клиент Yandex Fleet добавил по официальной документации; подключены ключи 250 парков Yandex и 50 парков Wildberries'],
+            ['Интеграция с Wildberries без публичной документации:', 'по HAR-записям собственных действий в кабинете и клиентскому JavaScript воспроизвёл формат запросов и их шифрование, написал клиент для внутренних endpoint\'ов'],
+            ['Автоматизация регистрации водителей и авто на Wildberries и Yandex:', 'клиент Yandex Fleet по официальной документации; оба клиента проверены на реальных парках'],
             ['Слепой повтор после неизвестного исхода заблокирован,', 'хотя у кабинета нет idempotency key: такая заявка не уходит повторно, пока оператор не проверит кабинет; один активный воркер (блокировка SQL Server)'],
             ['Целостность данных держит сама база,', 'не приложение: уникальные индексы на паспорт, телефон, ПИНФЛ и права; проверка в CI на реальном SQL Server. Тесты покрывают настоящий хост по HTTP, доступ к каждому маршруту админки и очередь отправки по паркам'] ] },
         ] },
@@ -84,7 +85,8 @@ const CV = {
             ['Designed duplicate-free sending on top of an API with no idempotency key:', 'concurrency token, heartbeat, unique indexes, payout eligibility checked before sending. A legal document never goes out twice'],
             ['Covered the failure paths with tests (GitLab CI):', 'unknown Multibank outcome, host stop mid-send, rejected document, data edited during a send'] ] },
           { name: 'DriverOnboarding', desc: 'driver registration on Wildberries and Yandex; built the service, sole author; in active development, not yet in production', bullets: [
-            ['Wildberries integration built without public documentation:', 'recorded cabinet actions as HAR files, read the cabinet’s JavaScript to reproduce its request encryption, and implemented a client that works with the real cabinet; added Yandex Fleet from its official documentation; keys of 250 Yandex parks and 50 Wildberries parks are connected'],
+            ['Wildberries integration without public documentation:', 'from HAR captures of my own cabinet actions and the cabinet’s client JavaScript, reproduced the request format and its encryption and built a client for the internal endpoints'],
+            ['Driver and vehicle registration on Wildberries and Yandex:', 'the Yandex Fleet client follows the official documentation; both clients tested on real parks'],
             ['Blind resend after an unknown outcome is blocked,', 'although the cabinet has no idempotency key: such an application is not resent until an operator checks the cabinet; one active worker via a SQL Server application lock'],
             ['Data integrity is enforced by the database,', 'not the application: unique indexes on passport, phone, PINFL and licence; checked in CI against a real SQL Server. Tests cover the real host over HTTP, access to every admin route and the per-park send queue'] ] },
         ] },
